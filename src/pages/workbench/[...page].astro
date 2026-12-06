@@ -12,7 +12,9 @@ import { SITE } from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const rawPosts = await getCollection("workbench", ({ data }) => !data.draft);
-  const posts = await Promise.all(rawPosts.map(post => enrichPost<"workbench">(post)));
+  const posts = await Promise.all(
+    rawPosts.map(post => enrichPost<"workbench">(post))
+  );
   const workbenchPosts = posts.sort(
     (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
   );

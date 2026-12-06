@@ -100,14 +100,21 @@ const nextPost =
       {title}
     </h1>
     <div class="my-2 flex items-center gap-2">
-      <Datetime pubDatetime={pubDatetime} modDatetime={computedModDatetime} timezone={timezone} size="lg" />
+      <Datetime
+        pubDatetime={pubDatetime}
+        modDatetime={computedModDatetime}
+        timezone={timezone}
+        size="lg"
+      />
       <span
         aria-hidden="true"
         class:list={[
           "max-sm:hidden",
           { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}>|</span
+        ]}
       >
+        |
+      </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
 
@@ -136,8 +143,6 @@ const nextPost =
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
-    
-
     <BackToTopButton />
 
     <ShareLinks />
@@ -146,34 +151,30 @@ const nextPost =
 
     <!-- Previous/Next Post Buttons -->
     <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {
-        prevPost && (
-          <a
-            href={getPath(prevPost.id, prevPost.filePath)}
-            class="flex w-full gap-1 hover:opacity-75"
-          >
-            <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
-            <div>
-              <span>next note</span>
-              <div class="text-sm text-accent">{prevPost.title}</div>
-            </div>
-          </a>
-        )
-      }
-      {
-        nextPost && (
-          <a
-            href={getPath(nextPost.id, nextPost.filePath)}
-            class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
-          >
-            <div>
-              <span>previous note</span>
-              <div class="text-sm text-accent">{nextPost.title}</div>
-            </div>
-            <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
-          </a>
-        )
-      }
+      {prevPost && (
+        <a
+          href={getPath(prevPost.id, prevPost.filePath)}
+          class="flex w-full gap-1 hover:opacity-75"
+        >
+          <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
+          <div>
+            <span>next note</span>
+            <div class="text-sm text-accent">{prevPost.title}</div>
+          </div>
+        </a>
+      )}
+      {nextPost && (
+        <a
+          href={getPath(nextPost.id, nextPost.filePath)}
+          class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
+        >
+          <div>
+            <span>previous note</span>
+            <div class="text-sm text-accent">{nextPost.title}</div>
+          </div>
+          <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
+        </a>
+      )}
     </div>
   </main>
   <Footer />

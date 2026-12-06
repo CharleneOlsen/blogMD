@@ -38,7 +38,9 @@ export const enrichPost = async <T extends keyof EntryMap>(
   return newPost;
 };
 
-export function enrichPosts(posts: CollectionEntry<"blog">[]): Promise<CollectionEntry<"blog">[]>;
+export function enrichPosts(
+  posts: CollectionEntry<"blog">[]
+): Promise<CollectionEntry<"blog">[]>;
 export function enrichPosts<T extends keyof EntryMap>(
   posts: CollectionEntry<T>[]
 ): Promise<CollectionEntry<T>[]>;
