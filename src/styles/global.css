@@ -6,12 +6,12 @@
 :root,
 html[data-theme="light"] {
   --background: #fdfdfd;
-  --foreground: #00082B;
+  --foreground: #00082b;
   --accent: #e7ab12;
   --muted: #e6e6e6;
   /* --muted: #0FFFF3; */
   --border: #b6b6b6;
-  --scroll-bar: #FF370F;
+  --scroll-bar: #ff370f;
 }
 
 /* 
@@ -24,10 +24,10 @@ other colors:
 html[data-theme="dark"] {
   --background: #252525;
   --foreground: #eaedf3;
-  --accent: #e7ab12;;
+  --accent: #e7ab12;
   --muted: #464b58;
   --border: #b9b9b9;
-  --scroll-bar: #FF370F;
+  --scroll-bar: #ff370f;
 }
 
 @theme inline {

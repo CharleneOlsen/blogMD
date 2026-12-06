@@ -4,52 +4,64 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import Socials from "./Socials.astro";
+import IconNotByAIwhite from "@/assets/icons/Written-By-a-Human-Not-By-AI-Badge-white.svg";
+import IconNotByAIblack from "@/assets/icons/Written-By-a-Human-Not-By-AI-Badge-black.svg";
 
 const { pathname } = Astro.url;
 
 const nav = [
-  { label: 'the lab', href: '/#lab-map' },
-  { label: 'all notes', href: '/notes/' },
-  { label: 'poetry', href: '/poetry/' },
-  { label: 'about me', href: '/about-me/' },
-  { label: 'library', href: '/library/' },
-  { label: 'tags', href: '/tags/' },
+  { label: "the lab", href: "/#lab-map" },
+  { label: "all notes", href: "/notes/" },
+  { label: "poetry", href: "/poetry/" },
+  { label: "about me", href: "/about-me/" },
+  { label: "library", href: "/library/" },
+  { label: "tags", href: "/tags/" },
 ];
 
-const quote = "writing from the city of alchemists,\n using computers to study the world,\n while walking the same streets as Kafka";
+const quote =
+  "writing from the city of alchemists,\n using computers to study the world,\n while walking the same streets as Kafka";
 ---
 
 <aside class="sidebar flex h-full flex-col items-end p-8 text-end">
-  <a class="mt-12 text-4xl font-bold tracking-tighter hover:text-accent" href="/">
+  <a
+    class="mt-12 text-4xl font-bold tracking-tighter hover:text-accent"
+    href="/"
+  >
     {SITE.title}
   </a>
 
   <div class="sidebar__quote mt-4 text-sm italic opacity-70">
-    {quote.split('\n').map((line) => (
+    {quote.split("\n").map(line => (
       <>
-        {line}<br />
+        {line}
+        <br />
       </>
     ))}
   </div>
 
   <nav class="mt-12">
     <ul class="flex flex-col items-end gap-4">
-      {nav.map((item) => {
-        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+      {nav.map(item => {
+        const isActive =
+          pathname === item.href ||
+          (item.href !== "/" && pathname.startsWith(item.href));
         return (
           <li class="group">
-            <a 
-              href={item.href} 
+            <a
+              href={item.href}
               class:list={[
                 "flex items-center gap-2 lowercase transition-all hover:text-accent",
-                { "text-accent font-medium": isActive }
+                { "text-accent font-medium": isActive },
               ]}
             >
               <span>{item.label}</span>
-              <span class:list={[
-                "size-1 rounded-full bg-foreground opacity-20 transition-all group-hover:bg-accent group-hover:opacity-100",
-                { "bg-accent opacity-100": isActive }
-              ]} aria-hidden="true"></span>
+              <span
+                class:list={[
+                  "size-1 rounded-full bg-foreground opacity-20 transition-all group-hover:bg-accent group-hover:opacity-100",
+                  { "bg-accent opacity-100": isActive },
+                ]}
+                aria-hidden="true"
+              ></span>
             </a>
           </li>
         );
@@ -68,7 +80,6 @@ const quote = "writing from the city of alchemists,\n using computers to study t
     </button>
   </div>
 
-
   <div class="mt-8 flex flex-col items-end gap-4 border-t border-border/30 pt-8 w-full">
     <Socials centered={false} />
   </div>
@@ -77,21 +88,32 @@ const quote = "writing from the city of alchemists,\n using computers to study t
     <div class="flex flex-col items-end gap-4 mt-2">
       <div class="flex flex-col items-end">
         <span class="text-sm italic opacity-70">currently reading:</span>
-        <a 
-          href="https://www.goodreads.com/user/show/108064617-charlene-olsen" 
-          target="_blank" 
+        <a
+          href="https://www.goodreads.com/user/show/108064617-charlene-olsen"
+          target="_blank"
           rel="noopener noreferrer"
           class="text-sm hover:text-accent transition-colors"
         >
           {SITE.reading}
         </a>
       </div>
-      
+
       <div class="flex flex-col items-end">
         <span class="text-sm italic opacity-70">currently listening to:</span>
         <span class="text-sm transition-colors">{SITE.listening}</span>
       </div>
     </div>
+  </div>
+
+  <div class="mt-8 flex flex-col items-end gap-4 border-t border-border/30 pt-8 w-full">
+    <a
+      href="https://notbyai.fyi/"
+      class="p-2 transition-all hover:text-accent"
+      title="Written by a human, not by AI"
+    >
+      <IconNotByAIblack class="h-6 w-auto dark:hidden" />
+      <IconNotByAIwhite class="hidden h-6 w-auto dark:block" />
+    </a>
   </div>
 </aside>
 
@@ -109,8 +131,12 @@ const quote = "writing from the city of alchemists,\n using computers to study t
 
     // Create and store the handler
     themeToggleHandler = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute(
+        "data-theme",
+        isDark ? "light" : "dark"
+      );
       localStorage.setItem("theme", isDark ? "light" : "dark");
     };
 

@@ -4,20 +4,18 @@ import LinkButton from "./LinkButton.astro";
 import { SITE } from "@/config";
 ---
 
-{
-  SITE.showBackButton && (
-    <div class="app-layout flex items-center justify-start">
-      <LinkButton
-        id="back-button"
-        href="/"
-        class="focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"
-      >
-        <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
-        <span>go back</span>
-      </LinkButton>
-    </div>
-  )
-}
+{SITE.showBackButton && (
+  <div class="app-layout flex items-center justify-start">
+    <LinkButton
+      id="back-button"
+      href="/"
+      class="focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"
+    >
+      <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+      <span>go back</span>
+    </LinkButton>
+  </div>
+)}
 
 <script>
   /* Update Search Praam */
@@ -25,13 +23,17 @@ import { SITE } from "@/config";
 
   function setupBackButton() {
     function updateGoBackUrl() {
-      const backButton: HTMLAnchorElement | null = document.querySelector("#back-button");
+      const backButton: HTMLAnchorElement | null =
+        document.querySelector("#back-button");
       if (!backButton) return;
 
       try {
         const pathname = window.location.pathname || "/";
         // Normalize: remove trailing slash except for root
-        const clean = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+        const clean =
+          pathname.endsWith("/") && pathname !== "/"
+            ? pathname.slice(0, -1)
+            : pathname;
         const parts = clean.split("/");
 
         // If there is no parent segment, go to root
