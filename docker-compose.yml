@@ -1,9 +1,10 @@
 services:
   app:
-    image: node:lts
+    image: node:26.14.0
+    user: node
     ports:
-      - 4321:4321
+      - 127.0.0.1:4321:4321
     working_dir: /app
     command: npm run dev -- --host 0.0.0.0
     volumes:
-      - ./:/app
+      - ./:/app:Z

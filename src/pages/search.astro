@@ -68,7 +68,7 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       // Reset search param if search input is cleared
       const searchInput = document.querySelector(".pagefind-ui__search-input");
       const clearButton = document.querySelector(".pagefind-ui__search-clear");
-      
+
       // Remove old handler if it exists
       if (resetSearchParamHandler) {
         searchInput?.removeEventListener("input", resetSearchParamHandler);

@@ -43,18 +43,24 @@ const modDate = modDt?.format("D.MM.YYYY");
   </span>
   <time
     class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-    datetime={pubDt.toISOString()}>{pubDate}</time
+    datetime={pubDt.toISOString()}
   >
+    {pubDate}
+  </time>
   {isModified && (
     <>
-      <span aria-hidden="true" class="text-muted">|</span>
+      <span aria-hidden="true" class="text-muted">
+        |
+      </span>
       <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
         last tended:
       </span>
       <time
         class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-        datetime={modDt!.toISOString()}>{modDate}</time
+        datetime={modDt!.toISOString()}
       >
+        {modDate}
+      </time>
     </>
   )}
 </div>
