@@ -1,11 +1,10 @@
 services:
   app:
-    image: node:24.23.0
+    image: node:26.14.0
+    user: node
     ports:
       - 127.0.0.1:4321:4321
     working_dir: /app
-    environment:
-      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
-    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm dev --host 0.0.0.0"
+    command: npm run dev -- --host 0.0.0.0
     volumes:
-      - ./:/app
+      - ./:/app:Z
