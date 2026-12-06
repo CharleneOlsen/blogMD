@@ -14,7 +14,7 @@ export const SITE = {
   editPost: {
     enabled: false,
     text: "Edit page",
-    url: "https://github.com/satnaing/astro-paper/edit/main/",
+    url: "https://github.com/CharleneOlsen/blogMD/edit/main/",
   },
   listening: "All My Demons Greeting Me As A Friend (The Moth Tapes) by AURORA",
   reading: "The Time Machine by H.G. Wells",
@@ -23,3 +23,20 @@ export const SITE = {
   lang: "en", // html lang code. Set this empty and default will be "en"
   timezone: "Europe/Prague", // Default global timezone (IANA format) https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 } as const;
+
+export const NOTE_CATEGORIES = {
+  reactor: {
+    title: "the reactor",
+    desc: "Here you can find all notes related to science, scientific research my own and of my colleagues.",
+  },
+  synthesizer: {
+    title: "the synthesizer",
+    desc: "The synthesizer is a place to deconstruct and analyze my own works, thoughts and ideas, as well as those of others. It is a place to synthesize and create new knowledge and insights.",
+  },
+  observatory: {
+    title: "the observatory",
+    desc: "The observatory room is filled with reviews, recommendations and other things I found interesting and worth sharing with the world.",
+  },
+} as const;
+
+export type NoteCategory = keyof typeof NOTE_CATEGORIES;

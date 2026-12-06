@@ -33,7 +33,9 @@ const hideRoomLabel = roomName
 ---
 
 <li class="my-6">
-  <Heading style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}>
+  <Heading
+    style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}
+  >
     <a
       href={getPath(id, filePath)}
       class:list={[
@@ -48,7 +50,10 @@ const hideRoomLabel = roomName
       <a
         href={`/notes/${roomName}/`}
         class="ml-2 whitespace-nowrap rounded-full px-2 py-0.5 align-middle text-xs font-semibold"
-        style={{ color: "#0FFFF3", backgroundColor: "rgba(15, 255, 243, 0.12)" }}
+        style={{
+          color: "#0FFFF3",
+          backgroundColor: "rgba(15, 255, 243, 0.12)",
+        }}
       >
         {room}
       </a>

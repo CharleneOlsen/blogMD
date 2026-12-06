@@ -8,28 +8,30 @@ import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import { SITE } from "@/config";
+import { NOTE_CATEGORIES, SITE, type NoteCategory } from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const rawPosts = await getCollection("blog", ({ data }) => !data.draft);
-  const posts = await enrichPosts(rawPosts);
-  const reactorPosts = getSortedPosts(posts).filter(
-    post => post.filePath?.includes("/reactor/")
-  );
+  const sortedPosts = getSortedPosts(await enrichPosts(rawPosts));
 
-  return paginate(reactorPosts, { pageSize: SITE.postPerPage });
+  return (Object.keys(NOTE_CATEGORIES) as NoteCategory[]).flatMap(category =>
+    paginate(
+      sortedPosts.filter(post => post.filePath?.includes(`/${category}/`)),
+      { params: { category }, pageSize: SITE.postPerPage }
+    )
+  );
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
+const { title, desc } = NOTE_CATEGORIES[Astro.params.category as NoteCategory];
 ---
 
-<Layout title={`the reactor | ${SITE.title}`}>
-  <Main
-    pageTitle="the reactor"
-    pageDesc="Here you can find all notes related to science, scientific research my own and of my colleagues."
-  >
+<Layout title={`${title} | ${SITE.title}`}>
+  <Main pageTitle={title} pageDesc={desc}>
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map(data => (
+        <Card {...data} />
+      ))}
     </ul>
   </Main>
 

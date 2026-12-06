@@ -50,7 +50,7 @@ export const SOCIALS: Social[] = [
     icon: IconInstagram,
   },
   {
-    name: "RSS", 
+    name: "RSS",
     href: "/rss.xml",
     linkTitle: `RSS Feed`,
     icon: IconRss,
