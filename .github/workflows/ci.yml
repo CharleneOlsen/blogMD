@@ -1,40 +1,40 @@
 name: CI
 
-permissions:
-  contents: read
-  pull-requests: read
-
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Code standards & build
-    runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-      - name: "☁️ Checkout repository"
-        uses: actions/checkout@v4
-
-      - name: "📦 Install pnpm"
-        uses: pnpm/action-setup@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
-          version: 10.10.0
+          fetch-depth: 0
 
-      - name: Use Node.js 24
-        uses: actions/setup-node@v4
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Lint & format check
+        uses: docker/build-push-action@v7
         with:
-          node-version: 24.11.0
-          cache: "pnpm"
+          context: .
+          target: test
+          push: false
+          cache-from: type=gha,scope=blogmd
+          cache-to: type=gha,mode=max,scope=blogmd
 
-      - name: "📦 Install dependencies"
-        run: pnpm install --frozen-lockfile
-
-      - name: "🔎 Lint code"
-        run: pnpm run lint
-
-      - name: "🚀 Build the project"
-        run: pnpm run build
+      - name: Build site image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: runtime
+          push: false
+          cache-from: type=gha,scope=blogmd
