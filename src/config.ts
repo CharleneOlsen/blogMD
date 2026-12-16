@@ -16,8 +16,8 @@ export const SITE = {
     text: "Edit page",
     url: "https://github.com/CharleneOlsen/blogMD/edit/main/",
   },
-  listening: "All My Demons Greeting Me As A Friend (The Moth Tapes) by AURORA",
-  reading: "The Time Machine by H.G. Wells",
+  listening: "Caribbean Blue by Enya",
+  reading: "A Therapeutic Journey: Lessons From School of Life by Alain de Botton",
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"
   lang: "en", // html lang code. Set this empty and default will be "en"
