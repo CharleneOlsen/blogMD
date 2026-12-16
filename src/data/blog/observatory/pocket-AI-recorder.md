@@ -10,7 +10,7 @@ tags:
   - technology
 description: My review on Pocket and my a bit unconventional usage for research and self-reflection.
 ---
-I've recently bought myself a [Pocket](https://heypocket.com/), a personal AI assistant. Why, you may ask? Well, I was eyeing similar products for a while now, but I wasn't sure, if I would make most of it. But then Black Friday happened, and I succumbed to capitalism, and so I've decided to buy this small device. 
+I've recently bought myself a [Pocket](https://heypocket.com/), a personal AI assistant. Why, you may ask? Well, I was eyeing similar products for a while now, but I wasn't sure, if I would make most of it. But then Black Friday happened, and I've succumbed to capitalism, and so I've decided to buy this small device. 
 
 When I was deciding if it is a right purchase I was contemplating a lot of factors. These devices are mainly marketed for people with corporate jobs, who have tons of meeting and important phone calls. I don't have any of it. I'm merely a student and a young researcher. So how would this device be useful for me in my everyday workflow? 
 
