@@ -4,10 +4,12 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import Socials from "./Socials.astro";
+import getSiteSettings from "@/utils/getSiteSettings";
 import IconNotByAIwhite from "@/assets/icons/Written-By-a-Human-Not-By-AI-Badge-white.svg";
 import IconNotByAIblack from "@/assets/icons/Written-By-a-Human-Not-By-AI-Badge-black.svg";
 
 const { pathname } = Astro.url;
+const settings = await getSiteSettings();
 
 const nav = [
   { label: "the lab", href: "/#lab-map" },
@@ -94,13 +96,13 @@ const quote =
           rel="noopener noreferrer"
           class="text-sm hover:text-accent transition-colors"
         >
-          {SITE.reading}
+          {settings.reading}
         </a>
       </div>
 
       <div class="flex flex-col items-end">
         <span class="text-sm italic opacity-70">currently listening to:</span>
-        <span class="text-sm transition-colors">{SITE.listening}</span>
+        <span class="text-sm transition-colors">{settings.listening}</span>
       </div>
     </div>
   </div>

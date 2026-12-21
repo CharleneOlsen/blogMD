@@ -6,6 +6,8 @@ import { SITE } from "@/config";
 export const BLOG_PATH = "src/data/blog";
 export const POETRY_PATH = "src/data/scriptorium/poetry";
 export const WORKBENCH_PATH = "src/data/workbench";
+export const SETTINGS_PATH = "src/data";
+export const SETTINGS_FILE = "settings.md";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `./${BLOG_PATH}` }),
@@ -58,4 +60,12 @@ const workbench = defineCollection({
     }),
 });
 
-export const collections = { blog, poetry, workbench };
+const settings = defineCollection({
+  loader: glob({ pattern: SETTINGS_FILE, base: `./${SETTINGS_PATH}` }),
+  schema: z.object({
+    reading: z.string().min(1),
+    listening: z.string().min(1),
+  }),
+});
+
+export const collections = { blog, poetry, workbench, settings };
