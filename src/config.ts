@@ -17,7 +17,8 @@ export const SITE = {
     url: "https://github.com/CharleneOlsen/blogMD/edit/main/",
   },
   listening: "Caribbean Blue by Enya",
-  reading: "A Therapeutic Journey: Lessons From School of Life by Alain de Botton",
+  reading:
+    "A Therapeutic Journey: Lessons From School of Life by Alain de Botton",
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"
   lang: "en", // html lang code. Set this empty and default will be "en"
