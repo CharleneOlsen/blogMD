@@ -13,7 +13,7 @@ tags:
   - art
 description: My most favourite painting
 ---
-**THIS POST IS UNDER CONSTRUCTION*
+**THIS POST IS UNDER CONSTRUCTION**
 
 To kick off the gallery, I’ve decided to showcase my most favourite piece of art. The Black Square by Kazimir Malevich.
 
