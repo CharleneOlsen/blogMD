@@ -5,7 +5,7 @@ import Main from "@/layouts/Main.astro";
 import Datetime from "@/components/Datetime.astro";
 import { SITE } from "@/config";
 
-const allPoems = await getCollection("poetry");
+const allPoems = await getCollection("poems");
 const sortedPoems = allPoems
   .filter(poem => !poem.data.draft)
   .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf());
@@ -22,8 +22,8 @@ const poems = await Promise.all(
 );
 ---
 
-<Layout title={`poetry | ${SITE.title}`}>
-  <Main pageTitle="poetry" pageDesc="A collection of my poems.">
+<Layout title={`the poems | ${SITE.title}`}>
+  <Main pageTitle="the poems" pageDesc="A collection of my poems.">
     <div class="mx-auto grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {poems.map(poem => {
         const Component = poem.Content;

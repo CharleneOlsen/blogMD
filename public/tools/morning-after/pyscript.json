@@ -1,0 +1,4 @@
+{
+  "packages": ["numpy"],
+  "files": { "/tools/morning-after/alcohol_calculation.py": "./alcohol_calculation.py" }
+}

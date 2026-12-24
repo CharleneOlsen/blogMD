@@ -9,6 +9,7 @@ import getSortedPosts from "@/utils/getSortedPosts";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
 import { FEATURED_POSTS } from "@/data/featured";
+import GalleryCollage from "@/components/GalleryCollage.astro";
 
 const rawPosts = await getCollection("blog");
 const posts = await enrichPosts(rawPosts);
@@ -118,8 +119,16 @@ const recentPosts = sortedPosts.filter(({ id }) => {
           you can find my recommendations for reads, music, YouTube videos and
           more.
         </p>
-        <!-- <h3 class="text-xl font-semibold mt-4"><LinkButton href="/notes/scriptorium/" class="text-accent hover:underline">the scriptorium</LinkButton></h3> -->
-        <!-- <p> The scriptorium is filled with my artistic adventures.</p> -->
+        <h3 class="text-xl font-semibold mt-4">
+          <LinkButton href="/scriptorium/" class="text-accent hover:underline">
+            the scriptorium
+            <IconArrowRight class="inline-block rtl:-rotate-180" />
+          </LinkButton>
+        </h3>
+        <p>
+          The scriptorium is filled with my artistic adventures. The poems I
+          write, and the art I love or make.
+        </p>
       </div>
     </section>
 
@@ -160,6 +169,7 @@ const recentPosts = sortedPosts.filter(({ id }) => {
     </div>
   </main>
   <Footer />
+  <GalleryCollage />
 </Layout>
 
 <script>

@@ -1,0 +1,31 @@
+---
+// A museum-style wall label: artist, title, year, medium, where it hangs.
+import type { Artwork } from "@/utils/getGallery";
+
+type Props = { art: Artwork; size?: "sm" | "lg" };
+const { art, size = "sm" } = Astro.props;
+const { title, artist, year, medium, museum, city, mine } = art.data;
+const place = [museum, city].filter(Boolean).join(", ");
+---
+
+<div
+  class:list={[
+    "artwork-label border-l-2 border-accent pl-3",
+    size === "lg" ? "text-base" : "text-sm",
+  ]}
+>
+  <p class="font-semibold">
+    {artist}
+    {mine && (
+      <span class="ml-2 text-xs uppercase tracking-widest text-accent">
+        my work
+      </span>
+    )}
+  </p>
+  <p class="italic">
+    {title}
+    {year && <span class="not-italic">, {year}</span>}
+  </p>
+  {medium && <p class="opacity-70">{medium}</p>}
+  {place && <p class="opacity-70">{place}</p>}
+</div>

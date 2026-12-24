@@ -8,7 +8,7 @@ import { SITE } from "@/config";
 export async function GET() {
   const rawPosts = await getCollection("blog");
   const posts = await enrichPosts(rawPosts);
-  const poems = await getCollection("poetry");
+  const poems = await getCollection("poems");
 
   const blogItems = getSortedPosts(posts).map(
     ({ data, id, filePath, rendered }) => {
@@ -27,7 +27,7 @@ export async function GET() {
 
   const poetryItems = poems.map(({ data, id, rendered }) => {
     const slug = data.slug ?? id.replace(/\.md$/, "");
-    const link = `/posts/scriptorium/poetry/${slug}`;
+    const link = `/scriptorium/poems/${slug}`;
     const fullUrl = new URL(link, SITE.website).toString();
 
     return {
