@@ -7,37 +7,35 @@ import { getCollageArtworks, artworkSlug } from "@/utils/getGallery";
 const artworks = await getCollageArtworks(12);
 ---
 
-{
-  artworks.length > 0 && (
-    <aside class="gallery-scroll" aria-label="from the gallery">
-      <a href="/scriptorium/gallery/" class="scroll-title">
-        from the gallery →
-      </a>
-      <ul class="scroll-strip">
-        {artworks.map(art => (
-          <li>
-            <a
-              href={`/scriptorium/gallery/${artworkSlug(art)}/`}
-              class="group block"
-            >
-              <Image
-                src={art.data.image}
-                alt={art.data.imageAlt}
-                width={480}
-                class="h-auto w-full"
-                transition:name={`art-${artworkSlug(art)}`}
-              />
-              <p class="mt-2 text-xs transition-colors group-hover:text-accent">
-                <em>{art.data.title}</em>
-                <span class="block opacity-70">{art.data.artist}</span>
-              </p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  )
-}
+{artworks.length > 0 && (
+  <aside class="gallery-scroll" aria-label="from the gallery">
+    <a href="/scriptorium/gallery/" class="scroll-title">
+      from the gallery →
+    </a>
+    <ul class="scroll-strip">
+      {artworks.map(art => (
+        <li>
+          <a
+            href={`/scriptorium/gallery/${artworkSlug(art)}/`}
+            class="group block"
+          >
+            <Image
+              src={art.data.image}
+              alt={art.data.imageAlt}
+              width={480}
+              class="h-auto w-full"
+              transition:name={`art-${artworkSlug(art)}`}
+            />
+            <p class="mt-2 text-xs transition-colors group-hover:text-accent">
+              <em>{art.data.title}</em>
+              <span class="block opacity-70">{art.data.artist}</span>
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
 
 <style>
   .gallery-scroll {
