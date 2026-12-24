@@ -11,4 +11,4 @@ tags:
   - rant
 description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Praesent elementum facilisis leo vel fringilla est
 ---
-I'm currently finishing my master studies in Chemical engineering and bioengineering, and I'm reflecting on the whole process. 
+I'm currently finishing my master studies in Chemical engineering and bioengineering, and I'm reflecting on the whole process. And I caught myself on the fact, how I am grateful that I had finished my bachelors 
