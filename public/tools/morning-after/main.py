@@ -567,7 +567,7 @@ def hover(event):
 def hover_end(event):
     el("tip").style.display = "none"
     hx = el("hx")
-    if hx is not None:
+    if hx:
         hx.setAttribute("opacity", "0")
 
 
