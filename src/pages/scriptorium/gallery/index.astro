@@ -1,0 +1,132 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import Footer from "@/components/Footer.astro";
+import ArtworkLabel from "@/components/ArtworkLabel.astro";
+import getGallery, { artworkSlug } from "@/utils/getGallery";
+import { SITE } from "@/config";
+
+const artworks = await getGallery();
+const hasOwn = artworks.some(a => a.data.mine);
+const hasCollected = artworks.some(a => !a.data.mine);
+---
+
+<Layout title={`the gallery | ${SITE.title}`}>
+  <Main
+    pageTitle="the gallery"
+    pageDesc="Pieces of art that spoke to my soul: their history, and how they changed me. Some of them are my own."
+  >
+    {hasOwn && hasCollected && (
+      <div
+        id="gallery-filter"
+        class="mb-8 flex gap-4 text-sm lowercase"
+        role="group"
+        aria-label="filter the gallery"
+      >
+        <button data-filter="all" class="gallery-filter is-active">
+          all
+        </button>
+        <button data-filter="collected" class="gallery-filter">
+          collected
+        </button>
+        <button data-filter="mine" class="gallery-filter">
+          my own
+        </button>
+      </div>
+    )}
+
+    {artworks.length === 0 ? (
+      <p class="italic opacity-70">
+        The walls are still bare. The first pieces are on their way.
+      </p>
+    ) : (
+      <ul class="gallery-grid">
+        {artworks.map(art => (
+          <li
+            class="gallery-item"
+            data-kind={art.data.mine ? "mine" : "collected"}
+          >
+            <a
+              href={`/scriptorium/gallery/${artworkSlug(art)}/`}
+              class="group block"
+            >
+              <div class="gallery-frame">
+                <Image
+                  src={art.data.image}
+                  alt={art.data.imageAlt}
+                  width={640}
+                  class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
+                  transition:name={`art-${artworkSlug(art)}`}
+                />
+              </div>
+              <div class="mt-3 group-hover:text-accent transition-colors">
+                <ArtworkLabel art={art} />
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </Main>
+  <Footer />
+</Layout>
+
+<style>
+  .gallery-grid {
+    columns: 1;
+    column-gap: 2rem;
+    list-style: none;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .gallery-grid {
+      columns: 2;
+    }
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 2.5rem;
+  }
+  .gallery-item[hidden] {
+    display: none;
+  }
+  .gallery-frame {
+    overflow: hidden;
+    background: var(--muted);
+    box-shadow:
+      6px 6px 0 0 #ff370f,
+      12px 12px 0 0 #ffbb0f;
+  }
+  .gallery-filter {
+    opacity: 0.6;
+  }
+  .gallery-filter:hover {
+    opacity: 1;
+    color: var(--accent);
+  }
+  .gallery-filter.is-active {
+    opacity: 1;
+    color: var(--accent);
+    text-decoration: underline wavy;
+    text-underline-offset: 6px;
+  }
+</style>
+
+<script>
+  function setupGalleryFilter() {
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>(".gallery-filter");
+    const items = document.querySelectorAll<HTMLElement>(".gallery-item");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach(b => b.classList.toggle("is-active", b === btn));
+        items.forEach(item => {
+          item.hidden = filter !== "all" && item.dataset.kind !== filter;
+        });
+      });
+    });
+  }
+  document.addEventListener("astro:page-load", setupGalleryFilter);
+</script>

@@ -16,6 +16,12 @@ import { SITE } from "./src/config";
 export default defineConfig({
   site: SITE.website,
   compressHTML: true,
+  // old addresses keep working after the move into the scriptorium
+  redirects: {
+    "/poems": "/scriptorium/poems/",
+    "/poems/[slug]": "/scriptorium/poems/[slug]",
+    "/gallery": "/scriptorium/gallery/",
+  },
   integrations: [
     sitemap({
       filter: page => SITE.showArchives || !page.endsWith("/archives"),
