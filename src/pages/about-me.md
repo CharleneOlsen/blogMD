@@ -18,3 +18,5 @@ Some may ask why not to use social media like a 'normal' human being. And I will
 I invite you to read any post of your own choosing, and hopefully I will give you some thought and ideas to think about today.
 
 Hope life treats you well, fellow human being.
+
+*If you came for the science side of me, there is a quieter page about my research, education and conferences: [the scientist](/scientist/).*

@@ -7,6 +7,7 @@ export const BLOG_PATH = "src/data/blog";
 export const POETRY_PATH = "src/data/scriptorium/poems";
 export const WORKBENCH_PATH = "src/data/workbench";
 export const GALLERY_PATH = "src/data/scriptorium/gallery";
+export const SCIENTIST_PATH = "src/data/scientist";
 export const SETTINGS_PATH = "src/data";
 export const SETTINGS_FILE = "settings.md";
 
@@ -84,6 +85,50 @@ const gallery = defineCollection({
     }),
 });
 
+const timelineItem = z.object({
+  period: z.string(),
+  title: z.string(),
+  place: z.string(),
+  url: z.string().optional(),
+  note: z.string().optional(),
+});
+
+const scientist = defineCollection({
+  loader: glob({ pattern: "profile.md", base: `./${SCIENTIST_PATH}` }),
+  schema: () =>
+    z.object({
+      name: z.string(),
+      role: z.string(),
+      links: z
+        .array(z.object({ label: z.string(), url: z.string().default("") }))
+        .default([]),
+      toolkit: z.array(z.string()).default([]),
+      education: z.array(timelineItem).default([]),
+      experience: z.array(timelineItem).default([]),
+    }),
+});
+
+const conferences = defineCollection({
+  loader: glob({
+    pattern: "[^_]*.md",
+    base: `./${SCIENTIST_PATH}/conferences`,
+  }),
+  schema: ({ image }) =>
+    z.object({
+      event: z.string(),
+      eventUrl: z.string().optional(),
+      date: z.date(),
+      city: z.string(),
+      kind: z.enum(["poster", "talk", "attended"]).default("poster"),
+      title: z.string().optional(),
+      coauthors: z.string().optional(),
+      poster: z.string().optional(),
+      posterImage: image().optional(),
+      paper: z.string().optional(),
+      draft: z.boolean().optional(),
+    }),
+});
+
 const settings = defineCollection({
   loader: glob({ pattern: SETTINGS_FILE, base: `./${SETTINGS_PATH}` }),
   schema: z.object({
@@ -92,4 +137,12 @@ const settings = defineCollection({
   }),
 });
 
-export const collections = { blog, poems, workbench, gallery, settings };
+export const collections = {
+  blog,
+  poems,
+  workbench,
+  gallery,
+  scientist,
+  conferences,
+  settings,
+};
