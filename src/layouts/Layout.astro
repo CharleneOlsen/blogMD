@@ -16,6 +16,8 @@ type Props = {
   pubDatetime?: Date;
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
+  /** Standalone page: no blog sidebar, centred content. */
+  bare?: boolean;
 };
 
 const {
@@ -28,6 +30,7 @@ const {
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
+  bare = false,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
@@ -164,23 +167,29 @@ const structuredData = {
     </script>
   </head>
   <body class="bg-background text-foreground min-h-screen">
-    <div class="relative">
-      <div
-        class="w-full md:fixed md:top-0 md:left-0 md:h-screen md:overflow-y-auto md:w-[320px] bg-background z-50 flex-shrink-0"
-        style="box-shadow: 8px 0 0 0 #FF370F, 16px 0 0 0 #FFBB0F, 24px 0 0 0 #0FFFF3;"
-      >
-        <Sidebar />
-      </div>
-
-      <div class="flex-1">
-        <main
-          id="main-content"
-          class="py-12 px-6 md:ml-[330px] md:pr-12 lg:pr-24 max-w-[1000px]"
+    {bare ? (
+      <main id="main-content">
+        <slot />
+      </main>
+    ) : (
+      <div class="relative">
+        <div
+          class="w-full md:fixed md:top-0 md:left-0 md:h-screen md:w-[320px] bg-background z-50 flex-shrink-0"
+          style="box-shadow: 8px 0 0 0 #FF370F, 16px 0 0 0 #FFBB0F, 24px 0 0 0 #0FFFF3;"
         >
-          <slot />
-        </main>
+          <Sidebar />
+        </div>
+
+        <div class="flex-1">
+          <main
+            id="main-content"
+            class="py-12 px-6 md:ml-[330px] md:pr-12 lg:pr-24 max-w-[1000px]"
+          >
+            <slot />
+          </main>
+        </div>
       </div>
-    </div>
+    )}
 
     <script src="../scripts/theme.ts"></script>
   </body>
