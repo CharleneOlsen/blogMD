@@ -12,9 +12,9 @@ links:
   - label: "GitHub"
     url: "https://github.com/CharleneOlsen"
   - label: "Lab page"
-    url: ""            # your profile on the Chobotix / group website
+    url: "https://chobotix.cz/"            # your profile on the Chobotix / group website
   - label: "CV (pdf)"
-    url: ""            # export your CV as cv.pdf, put it in public/ and write "/cv.pdf"
+    url: "/cv.pdf"            # export your CV as cv.pdf, put it in public/ and write "/cv.pdf"
 
 # Tools and methods, shown as small tags under your name.
 toolkit:
