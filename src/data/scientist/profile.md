@@ -12,9 +12,9 @@ links:
   - label: "GitHub"
     url: "https://github.com/CharleneOlsen"
   - label: "Lab page"
-    url: "https://chobotix.cz/"            # your profile on the Chobotix / group website
+    url: ""            # your profile on the Chobotix / group website
   - label: "CV (pdf)"
-    url: "/cv.pdf"            # export your CV as cv.pdf, put it in public/ and write "/cv.pdf"
+    url: "/cv.pdf"
 
 # Tools and methods, shown as small tags under your name.
 toolkit:
@@ -45,8 +45,8 @@ experience:
     note: "Molecular dynamics study of binary interactions between common drugs and their permeation through phospholipid bilayers (GROMACS): system preparation, parametrisation, force fields, trajectory analysis in Python."
   - period: "Jul 2026"
     title: "Intern"
-    place: "MemBrain s.r.o."
-    note: "Assembled my own electrodialysis module and tested the selectivity of the membranes."
+    place: "MemBrain s.r.o., Stráž pod Ralskem"
+    note: "Assembled an electrodialysis module and ran 18 batch tests on how current, solution composition and flow rate affect the selectivity of a monoselective membrane."
   - period: "May 2023 – Sep 2025"
     title: "Undergraduate Student Researcher"
     place: "Institute of Thermomechanics, Czech Academy of Sciences, Prague"

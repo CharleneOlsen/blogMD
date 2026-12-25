@@ -184,6 +184,7 @@ const kindLabel = { poster: "poster", talk: "talk", attended: "attended" };
                     {d.coauthors && (
                       <p class="text-sm opacity-70">{d.coauthors}</p>
                     )}
+                    {d.award && <p class="award">★ {d.award}</p>}
                     <div class="conf-actions">
                       {d.poster && (
                         <button
@@ -397,6 +398,12 @@ const kindLabel = { poster: "poster", talk: "talk", attended: "attended" };
   .conf-thumb:hover {
     transform: translateY(-3px);
     box-shadow: 4px 4px 0 0 #ff370f;
+  }
+  .award {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
   }
   .conf-actions {
     margin-top: 0.5rem;

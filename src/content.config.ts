@@ -125,6 +125,7 @@ const conferences = defineCollection({
       poster: z.string().optional(),
       posterImage: image().optional(),
       paper: z.string().optional(),
+      award: z.string().optional(),
       draft: z.boolean().optional(),
     }),
 });
