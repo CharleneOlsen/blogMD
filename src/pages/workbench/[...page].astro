@@ -54,7 +54,7 @@ const entries = await Promise.all(
             <span>tags:</span>
             <ul class="flex flex-wrap gap-x-2 list-none p-0 m-0">
               {post.data.tags.map((tag: string) => (
-                <Tag tag={tag} tagName={tag} size="lg" variant="inline" />
+                <Tag tagName={tag} size="lg" variant="inline" animate={false} />
               ))}
             </ul>
           </div>

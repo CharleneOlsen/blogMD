@@ -18,8 +18,8 @@ let tags = getUniqueTags(posts);
   <!-- <Header /> -->
   <Main pageTitle="tags" pageDesc="All the tags used in posts.">
     <ul class="flex flex-col border-t border-border/50">
-      {tags.map(({ tag, tagName }) => (
-        <Tag tag={tag} tagName={tagName} variant="list" size="lg" />
+      {tags.map(({ tagName }) => (
+        <Tag tagName={tagName} variant="list" size="lg" />
       ))}
     </ul>
   </Main>
