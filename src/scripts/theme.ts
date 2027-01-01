@@ -106,6 +106,8 @@ document.addEventListener("astro:after-swap", setThemeFeature);
 // to avoid navigation bar color flickering in Android dark mode
 document.addEventListener("astro:before-swap", event => {
   const astroEvent = event;
+  astroEvent.newDocument.documentElement.setAttribute("data-theme", themeValue);
+
   const bgColor = document
     .querySelector("meta[name='theme-color']")
     ?.getAttribute("content");
